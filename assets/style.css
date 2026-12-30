@@ -1,0 +1,108 @@
+/* 全局变量 */
+
+:root {
+  --card-size: min(30vw, 60vh, 300px);
+  --step: calc(var(--card-size) * 0.34);
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 页面基础设置 */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #f6f6f3;
+  overflow: hidden;
+}
+
+/* 卡片容器 */
+
+#deck {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+}
+
+/* 卡片基础属性 */
+
+.card {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: var(--card-size);
+  height: var(--card-size);
+
+  padding: 0;
+  border: none;
+  border-radius: 2px;
+
+  overflow: hidden;
+  cursor: pointer;
+
+  background: transparent;
+  box-shadow: 2px 3px 7px -1px rgba(0, 0, 0, 0.24);
+
+  z-index: calc(var(--slot) + 1);
+
+  transform: translate(
+    calc(-50% + var(--card-size) * -0.23 + var(--slot) * var(--step)),
+    -50%
+  );
+
+  transition: transform 520ms cubic-bezier(0.2, 0.78, 0.28, 1);
+
+  will-change: transform;
+  backface-visibility: hidden;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 卡片内部的图片 */
+
+.card img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  pointer-events: none;
+}
+
+/* 第一张卡片：固定封面 */
+
+.card.cover {
+  z-index: 20;
+
+  transform: translate(calc(-50% + var(--card-size) * -1.13), -50%);
+}
+
+/* 初始叠放状态 */
+
+#deck:not(.expanded) .card {
+  z-index: calc(10 - var(--index));
+
+  transform: translate(calc(-50% + (var(--index) - 2.5) * 5px), -50%);
+}
+
+#deck.opening .card {
+  transition-duration: 700ms;
+
+  transition-delay: calc(var(--index) * 20ms);
+
+  transition-timing-function: cubic-bezier(0.2, 0.75, 0.28, 1);
+}
