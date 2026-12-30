@@ -106,3 +106,13 @@ body {
 
   transition-timing-function: cubic-bezier(0.2, 0.75, 0.28, 1);
 }
+
+.card.transparent-card {
+  background: transparent;
+  box-shadow: none;
+}
+
+.transparent-card img {
+  object-fit: contain;
+  filter: drop-shadow(0 2px 7px rgba(0, 0, 0, 0.2));
+}
