@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>For Johnny</title>
+
+    <link rel="stylesheet" href="assets/style.css" />
+
+    <style>
+      body {
+        background-color: #0a0597;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main id="deck">
+      <!-- 封面 -->
+
+      <button
+        class="card cover"
+        style="--index: 0; --slot: 0; background: #3155cf"
+      >
+        <img src="assets/img/johnny-13.png" alt="cover" />
+      </button>
+
+      <!-- 第三张卡片 -->
+
+      <button class="card" style="--index: 4; --slot: 3; background: #ffffff">
+        <img src="assets/img/johnny-14.png" alt="3" />
+      </button>
+
+      <!-- 第四张卡片 -->
+
+      <button class="card transparent-card" style="--index: 3; --slot: 2">
+        <img src="assets/img/johnny-15.png" alt="4" />
+      </button>
+
+      <button class="card" style="--index: 1; --slot: 0; background: #ffffff">
+        <img src="assets/img/johnny-16.png" alt="6" />
+      </button>
+
+      <!-- 特殊形状的透明卡片 -->
+
+      <button class="card transparent-card" style="--index: 2; --slot: 1">
+        <img src="assets/img/johnny-17.png" alt="5" />
+      </button>
+    </main>
+
+    <script>
+      const deck = document.querySelector("#deck");
+
+      const cards = [...document.querySelectorAll(".card")];
+
+      const cover = document.querySelector(".cover");
+
+      let order = cards.filter((card) => card !== cover);
+
+      function shuffleToFront(card) {
+        if (card === cover) return;
+
+        order = order.filter((item) => item !== card);
+
+        order.push(card);
+
+        order.forEach((item, index) => {
+          item.style.setProperty("--slot", index);
+        });
+      }
+
+      let openingTimer;
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => {
+          if (!deck.classList.contains("expanded")) {
+            deck.classList.add("expanded", "opening");
+
+            openingTimer = setTimeout(() => {
+              deck.classList.remove("opening");
+            }, 650);
+          } else if (card === cover) {
+            clearTimeout(openingTimer);
+
+            deck.classList.remove("expanded", "opening");
+
+            order = cards.filter((card) => card !== cover);
+
+            order.forEach((item, index) => {
+              item.style.setProperty("--slot", index);
+            });
+          } else {
+            shuffleToFront(card);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

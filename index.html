@@ -12,32 +12,32 @@
         class="card cover"
         style="--index: 0; --slot: 0; background: #3155cf"
       >
-        <img src="assets/img/happy2027tomk-01.jpeg" alt="cover" />
+        <img src="assets/img/happy2027tomk-01.jpg" alt="cover" />
         01
       </button>
 
       <button class="card" style="--index: 1; --slot: 0; background: #ffffff">
-        <img src="assets/img/happy2027tomk-03.jpeg" alt="2" />
+        <img src="assets/img/happy2027tomk-03.jpg" alt="2" />
         02
       </button>
 
       <button class="card" style="--index: 2; --slot: 1; background: #ffffff">
-        <img src="assets/img/happy2027tomk-04.jpeg" alt="3" />
+        <img src="assets/img/happy2027tomk-04.jpg" alt="3" />
         03
       </button>
 
       <button class="card" style="--index: 3; --slot: 2; background: #ffffff">
-        <img src="assets/img/happy2027tomk-05.jpeg" alt="4" />
+        <img src="assets/img/happy2027tomk-05.jpg" alt="4" />
         04
       </button>
 
       <button class="card" style="--index: 4; --slot: 3; background: #ffffff">
-        <img src="assets/img/happy2027tomk-06.jpeg" alt="5" />
+        <img src="assets/img/happy2027tomk-06.jpg" alt="5" />
         05
       </button>
 
       <button class="card" style="--index: 5; --slot: 4; background: #ffffff">
-        <img src="assets/img/happy2027tomk-02.jpeg" alt="6" />
+        <img src="assets/img/happy2027tomk-02.jpg" alt="6" />
         06
       </button>
     </main>
@@ -66,33 +66,23 @@
 
       cards.forEach((card) => {
         card.addEventListener("click", () => {
-          // 状态 1：卡片还没有展开
-
           if (!deck.classList.contains("expanded")) {
             deck.classList.add("expanded", "opening");
 
             openingTimer = setTimeout(() => {
               deck.classList.remove("opening");
             }, 650);
-          }
-
-          // 状态 2：展开之后点击封面
-          else if (card === cover) {
+          } else if (card === cover) {
             clearTimeout(openingTimer);
 
             deck.classList.remove("expanded", "opening");
-
-            // 恢复卡片的原始顺序
 
             order = cards.filter((card) => card !== cover);
 
             order.forEach((item, index) => {
               item.style.setProperty("--slot", index);
             });
-          }
-
-          // 状态 3：展开之后点击其他卡片
-          else {
+          } else {
             shuffleToFront(card);
           }
         });
